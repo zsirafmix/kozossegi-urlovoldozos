@@ -69,6 +69,7 @@
     <p class="hint">Irányítás: ← → vagy A/D mozgás, szóköz lövés, P szünet. Telefonon a gombokkal vagy az űrhajó húzásával játszhatsz.</p>
     <h2>Változásnapló</h2>
     <ul>
+      <li><b>v0.1.1</b> – A/D irányítás javítva, lassabb kezdés (Oli javaslata).</li>
       <li><b>v0.1.0</b> – első játszható változat: hullámok, pontszám, 3 élet, hang, mobilos irányítás, javaslatdoboz.</li>
     </ul>
   </section>
@@ -215,10 +216,10 @@ function step(){
     if(keys.ArrowRight||keys.KeyD||keys.right)player.x+=player.speed;
     player.x=Math.max(28,Math.min(W-28,player.x));
     if(keys.Space||keys.fire)shoot();
-    const sway=Math.sin(frame/45)*0.7, descend=0.10+wave*0.018;
+    const sway=Math.sin(frame/55)*0.45, descend=0.045+wave*0.012;
     for(const e of enemies){
       e.x+=sway;e.y+=descend;
-      if(Math.random()<0.0016+wave*0.00035)enemyBullets.push({x:e.x,y:e.y+18,vy:4.2});
+      if(Math.random()<0.0007+wave*0.0003)enemyBullets.push({x:e.x,y:e.y+18,vy:3.4});
       if(e.y>H-90){lives=0;}
     }
     bullets=bullets.filter(b=>(b.y+=b.vy)>-20);
@@ -268,13 +269,23 @@ function step(){
 $("startBtn").addEventListener("click",()=>{reset();running=true;paused=false;$("startBtn").textContent="↻ Újraindítás";beep(520,0.1);});
 $("pauseBtn").addEventListener("click",()=>{if(running)paused=!paused;});
 $("soundBtn").addEventListener("click",e=>{sound=!sound;e.target.textContent=sound?"🔊 Hang: be":"🔇 Hang: ki";});
+function keyName(e){
+  const k=(e.key||"").toLowerCase();
+  if(k==="a"||e.code==="KeyA")return"KeyA";
+  if(k==="d"||e.code==="KeyD")return"KeyD";
+  if(k==="p"||e.code==="KeyP")return"KeyP";
+  if(k===" "||e.code==="Space")return"Space";
+  return e.code;
+}
 addEventListener("keydown",e=>{
-  if(["ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();
-  keys[e.code]=true;
-  if(e.code==="KeyP"&&running)paused=!paused;
-  if(e.code==="Enter"&&!running)$("startBtn").click();
+  const name=keyName(e);
+  if(["ArrowLeft","ArrowRight","Space","KeyA","KeyD"].includes(name))e.preventDefault();
+  keys[name]=true;
+  if(name==="KeyP"&&running)paused=!paused;
+  if((e.code==="Enter"||["KeyA","KeyD","ArrowLeft","ArrowRight","Space"].includes(name))&&!running)$("startBtn").click();
 });
-addEventListener("keyup",e=>keys[e.code]=false);
+addEventListener("keyup",e=>keys[keyName(e)]=false);
+addEventListener("blur",()=>{for(const k in keys)keys[k]=false;});
 document.querySelectorAll("[data-hold]").forEach(btn=>{
   const k=btn.dataset.hold;
   const on=e=>{e.preventDefault();keys[k]=true;if(!running)$("startBtn").click();};
