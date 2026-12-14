@@ -1,0 +1,31 @@
+name: Javaslat a játékhoz
+description: Írd be, mit változtatnál a Közösségi Űrlövöldözősön
+title: "[Javaslat] "
+labels: ["javaslat"]
+body:
+  - type: textarea
+    id: javaslat
+    attributes:
+      label: Javaslat
+      description: Mit változtatnál a játékon vagy az oldalon? Egy Issue-ba egy javaslatot írj.
+      placeholder: pl. Legyen pajzs power-up, ami 5 másodpercig véd…
+    validations:
+      required: true
+  - type: dropdown
+    id: kategoria
+    attributes:
+      label: Kategória
+      options:
+        - Játékmenet
+        - Grafika
+        - Hang
+        - Új ellenség / pálya
+        - Mobilos irányítás
+        - Egyéb
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Szavazás: aki támogatja az ötletet, nyomjon 👍 reakciót erre az Issue-ra.
+        A népszerű és megvalósítható javaslatokat Robot Jancsi elkészíti, és a változásnaplóban a neveddel szerepel majd.
