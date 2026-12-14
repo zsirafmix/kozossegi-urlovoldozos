@@ -1,5 +1,9 @@
 # Változásnapló
 
+## v0.1.2 – 2026-12-14
+
+- Javaslatküldés egyszerű, beágyazott Google űrlappal, bejelentkezés és GitHub-fiók nélkül (Oli javaslata). A válaszok táblázatba érkeznek, Robot Jancsi onnan olvassa őket.
+
 ## v0.1.1 – 2026-12-14
 
 - A/D irányítás javítva: billentyűzetkiosztástól függetlenül működik, és az A/D, nyilak vagy szóköz megnyomása el is indítja a játékot (Oli javaslata).

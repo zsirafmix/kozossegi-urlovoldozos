@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Közösségi Űrlövöldözős – retro játék, közösen fejlesztve</title>
-<meta name="description" content="Retro űrlövöldözős játék a böngészőben. Írd be, mit változtatnál, szavazz a javaslatokra, Robot Jancsi pedig megvalósítja a legjobb ötleteket.">
+<meta name="description" content="Retro űrlövöldözős játék a böngészőben. Írd be, mit változtatnál, bejelentkezés nélkül, Robot Jancsi pedig megvalósítja a legjobb ötleteket.">
 <style>
   :root{--bg:#070b18;--panel:#101830;--panel2:#162040;--text:#eef3ff;--muted:#a9b6d8;--accent:#ffd23f;--accent2:#3ee6c4;--danger:#ff5d73;--border:#2a3a6b}
   *{box-sizing:border-box}
@@ -42,9 +42,9 @@
 </head>
 <body>
 <header>
-  <div class="badge">v0.1.1 · közösségi fejlesztés · Robot Jancsi</div>
+  <div class="badge">v0.1.2 · közösségi fejlesztés · Robot Jancsi</div>
   <h1>Közösségi <span class="gold">Űrlövöldözős</span></h1>
-  <p class="lead">Játssz a retro űrlövöldözőssel, aztán írd be, mit változtatnál rajta. A javaslatok GitHubon gyűlnek, szavazni lehet rájuk, a legjobb ötleteket pedig megvalósítjuk és beírjuk a változásnaplóba.</p>
+  <p class="lead">Játssz a retro űrlövöldözőssel, aztán írd be, mit változtatnál rajta. Bejelentkezés nélkül, egy egyszerű űrlapon küldheted el az ötletedet, a legjobb javaslatokat pedig megvalósítjuk és beírjuk a változásnaplóba.</p>
 </header>
 
 <main>
@@ -69,6 +69,7 @@
     <p class="hint">Irányítás: ← → vagy A/D mozgás, szóköz lövés, P szünet. Telefonon a gombokkal vagy az űrhajó húzásával játszhatsz.</p>
     <h2>Változásnapló</h2>
     <ul>
+      <li><b>v0.1.2</b> – javaslatküldés egyszerű űrlappal, bejelentkezés nélkül (Oli javaslata).</li>
       <li><b>v0.1.1</b> – A/D irányítás javítva, lassabb kezdés (Oli javaslata).</li>
       <li><b>v0.1.0</b> – első játszható változat: hullámok, pontszám, 3 élet, hang, mobilos irányítás, javaslatdoboz.</li>
     </ul>
@@ -76,30 +77,15 @@
 
   <aside class="card" aria-label="Javaslatok">
     <h2>Mit változtatnál?</h2>
-    <p class="small">Írd le röviden az ötletedet. A küldés egy előre kitöltött GitHub-javaslatot nyit meg — ott egy kattintással véglegesítheted. Szavazni a javaslatnál a 👍 reakcióval lehet.</p>
-    <form id="suggestForm">
-      <label for="nick">Neved / beceneved</label>
-      <input id="nick" maxlength="40" placeholder="pl. Űrkalóz92" autocomplete="nickname">
-      <label for="category">Kategória</label>
-      <select id="category">
-        <option>Játékmenet</option><option>Grafika</option><option>Hang</option>
-        <option>Új ellenség / pálya</option><option>Mobilos irányítás</option><option>Egyéb</option>
-      </select>
-      <label for="idea">Javaslat</label>
-      <textarea id="idea" maxlength="500" required placeholder="pl. Legyen pajzs, ami 5 másodpercig véd…"></textarea>
-      <div class="controls"><button type="submit">💡 Javaslat küldése GitHubra</button></div>
-    </form>
-
-    <h2>Legújabb javaslatok</h2>
-    <div id="suggestions"><p class="small">Javaslatok betöltése…</p></div>
-    <p class="small"><a id="allIssues" href="#" target="_blank" rel="noopener">Összes javaslat és szavazás GitHubon →</a></p>
+    <p class="small">Írd le az ötletedet az alábbi űrlapon, és nyomd meg a Küldés gombot. <b>Bejelentkezés nem kell</b>, fiók sem, az oldalról sem kell kilépned.</p>
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScZaCOsmnDiwhnS_hG8qMfQQBLN5dNpW2KlySeJ6ip1cR86Cg/viewform?embedded=true" title="Javaslat küldése" loading="lazy" style="width:100%;height:760px;border:0;border-radius:12px;background:#fff">Betöltés…</iframe>
+    <p class="small">Ha az űrlap nem tölt be, <a href="https://docs.google.com/forms/d/e/1FAIpQLScZaCOsmnDiwhnS_hG8qMfQQBLN5dNpW2KlySeJ6ip1cR86Cg/viewform" target="_blank" rel="noopener">nyisd meg külön ablakban →</a></p>
 
     <h2>Hogyan lesz belőle változtatás?</h2>
     <ul>
-      <li>A javaslatok GitHub Issue-ként gyűlnek, <b>javaslat</b> címkével.</li>
-      <li>A 👍 reakciók száma a szavazat.</li>
-      <li>Robot Jancsi rendszeresen átnézi őket, a megvalósítható és népszerű ötleteket elkészíti.</li>
-      <li>Az új verzió a változásnaplóba kerül, a javaslattevő nevével.</li>
+      <li>A javaslatok egy táblázatba érkeznek, Robot Jancsi rendszeresen elolvassa őket.</li>
+      <li>A megvalósítható és jó ötleteket elkészítjük, az új verzió pedig a változásnaplóba kerül, a javaslattevő becenevével.</li>
+      <li>A fejlesztés háttérfolyamatai GitHubon futnak, de ehhez neked semmit nem kell használnod.</li>
     </ul>
   </aside>
 </main>
@@ -108,58 +94,6 @@
 
 <script>
 "use strict";
-/* ===== Beállítás: ide jön a GitHub repó neve ===== */
-const REPO = "zsirafmix/kozossegi-urlovoldozos";
-document.getElementById("allIssues").href =
-  "https://github.com/" + REPO + "/issues?q=is%3Aissue+is%3Aopen+label%3Ajavaslat";
-
-/* ===== Javaslat küldése: előre kitöltött GitHub Issue ===== */
-document.getElementById("suggestForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const nick = document.getElementById("nick").value.trim() || "Névtelen játékos";
-  const cat = document.getElementById("category").value;
-  const idea = document.getElementById("idea").value.trim();
-  if (!idea) return;
-  const title = "[Javaslat] " + idea.slice(0, 80);
-  const body = "## Javaslat\n\n" + idea + "\n\n- Kategória: " + cat +
-               "\n- Javasolta: " + nick + "\n\nSzavazás: nyomj 👍 reakciót erre az Issue-ra.";
-  const url = "https://github.com/" + REPO + "/issues/new?labels=javaslat" +
-    "&title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
-  window.open(url, "_blank", "noopener");
-});
-
-/* ===== Javaslatok listája a GitHub API-ból ===== */
-const starter = [
-  {title:"[Minta] Legyen pajzs power-up", user:{login:"Robot Jancsi"}, reactions:{"+1":0}, html_url:"#"},
-  {title:"[Minta] Új ellenség: cikázó űrhajó", user:{login:"Robot Jancsi"}, reactions:{"+1":0}, html_url:"#"},
-  {title:"[Minta] Legyen főellenség minden 5. hullámban", user:{login:"Robot Jancsi"}, reactions:{"+1":0}, html_url:"#"}
-];
-function renderSuggestions(items, note) {
-  const box = document.getElementById("suggestions");
-  box.replaceChildren();
-  if (note) { const p=document.createElement("p"); p.className="small"; p.textContent=note; box.append(p); }
-  if (!items.length) { const p=document.createElement("p"); p.className="small"; p.textContent="Még nincs javaslat. Légy te az első!"; box.append(p); return; }
-  for (const it of items.slice(0, 10)) {
-    const div=document.createElement("div"); div.className="suggestion";
-    const h=document.createElement("h3"); h.textContent=it.title.replace("[Javaslat] ","");
-    const meta=document.createElement("div"); meta.className="meta";
-    const who=document.createElement("span"); who.textContent="@" + (it.user?.login || "játékos");
-    const vote=document.createElement("span"); vote.className="vote";
-    vote.textContent="👍 " + (it.reactions?.["+1"] || 0);
-    meta.append(who, vote); div.append(h, meta);
-    if (it.html_url && it.html_url !== "#") {
-      const a=document.createElement("a"); a.href=it.html_url; a.target="_blank"; a.rel="noopener";
-      a.textContent="Szavazok rá GitHubon →"; div.append(a);
-    }
-    box.append(div);
-  }
-}
-fetch("https://api.github.com/repos/" + REPO + "/issues?labels=javaslat&state=open&per_page=20&sort=created&direction=desc",
-      {headers:{Accept:"application/vnd.github+json"}})
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(items => renderSuggestions(items.filter(i => !i.pull_request)))
-  .catch(() => renderSuggestions(starter, "A GitHub-repó még nincs élesítve, ezek minta javaslatok:"));
-
 /* ===== Játék ===== */
 const cv=document.getElementById("game"), ctx=cv.getContext("2d");
 const W=cv.width,H=cv.height;
