@@ -1,0 +1,63 @@
+name: Javaslat-összefoglaló
+
+# Naponta összegyűjti a nyitott javaslatokat szavazat szerint,
+# hogy Robot Jancsi ebből dolgozhasson a következő verzión.
+on:
+  schedule:
+    - cron: "17 5 * * *"   # minden nap 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: read
+
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Javaslatok összegyűjtése
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p docs
+          python3 - <<'PY'
+          import json, os, urllib.request, datetime
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          url = f"https://api.github.com/repos/{repo}/issues?labels=javaslat&state=open&per_page=100"
+          req = urllib.request.Request(url, headers={
+              "Accept": "application/vnd.github+json",
+              "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+          })
+          with urllib.request.urlopen(req, timeout=30) as r:
+              issues = [i for i in json.load(r) if "pull_request" not in i]
+          issues.sort(key=lambda i: i.get("reactions", {}).get("+1", 0), reverse=True)
+
+          lines = [
+              "# Nyitott javaslatok",
+              "",
+              f"Frissítve: {datetime.date.today().isoformat()} · Összesen: {len(issues)} javaslat",
+              "",
+              "| Szavazat (👍) | Javaslat | Javasolta |",
+              "|---:|---|---|",
+          ]
+          for i in issues:
+              title = i["title"].replace("[Javaslat] ", "").replace("|", "\\|")
+              lines.append(f"| {i.get('reactions', {}).get('+1', 0)} | [{title}]({i['html_url']}) | @{i['user']['login']} |")
+          if not issues:
+              lines.append("| 0 | Még nincs javaslat | – |")
+          open("docs/javaslatok.md", "w", encoding="utf-8").write("\n".join(lines) + "\n")
+          print(f"{len(issues)} javaslat összegezve")
+          PY
+      - name: Változás mentése, ha van
+        run: |
+          if [ -n "$(git status --porcelain docs/javaslatok.md)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/javaslatok.md
+            git commit -m "chore: napi javaslat-összefoglaló"
+            git push
+          else
+            echo "Nincs változás a javaslatokban."
+          fi

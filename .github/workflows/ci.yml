@@ -1,0 +1,30 @@
+name: Ellenőrzés
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Szükséges fájlok ellenőrzése
+        run: |
+          test -f index.html
+          test -f README.md
+          test -f CHANGELOG.md
+      - name: JavaScript szintaxis ellenőrzése
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          html = pathlib.Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+          pathlib.Path("/tmp/game.js").write_text("\n".join(scripts), encoding="utf-8")
+          print(f"{len(scripts)} script blokk ellenőrizve")
+          PY
+          node --check /tmp/game.js
