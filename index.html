@@ -266,7 +266,8 @@ function step(){
   }
   requestAnimationFrame(step);
 }
-$("startBtn").addEventListener("click",()=>{reset();running=true;paused=false;$("startBtn").textContent="↻ Újraindítás";beep(520,0.1);});
+$("startBtn").addEventListener("click",()=>{if(document.activeElement)document.activeElement.blur();reset();running=true;paused=false;$("startBtn").textContent="↻ Újraindítás";beep(520,0.1);});
+cv.addEventListener("pointerdown",()=>{if(document.activeElement)document.activeElement.blur();});
 $("pauseBtn").addEventListener("click",()=>{if(running)paused=!paused;});
 $("soundBtn").addEventListener("click",e=>{sound=!sound;e.target.textContent=sound?"🔊 Hang: be":"🔇 Hang: ki";});
 function keyName(e){
@@ -278,6 +279,7 @@ function keyName(e){
   return e.code;
 }
 addEventListener("keydown",e=>{
+  if(e.target.closest&&e.target.closest("input,textarea,select,[contenteditable]"))return;
   const name=keyName(e);
   if(["ArrowLeft","ArrowRight","Space","KeyA","KeyD"].includes(name))e.preventDefault();
   keys[name]=true;
