@@ -1,6 +1,6 @@
 # Nyitott javaslatok
 
-Frissítve: 2026-12-31 · Összesen: 1 javaslat
+Frissítve: 2027-01-01 · Összesen: 1 javaslat
 
 | Szavazat (👍) | Javaslat | Javasolta |
 |---:|---|---|
